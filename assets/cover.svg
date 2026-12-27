@@ -1,28 +1,406 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="352" viewBox="0 0 920 352" role="img" aria-labelledby="title desc">
-<title id="title">Corporate default prediction</title>
-<desc id="desc">US temporal test, 12 months. Among 2,473 reviews per model, full TEP found 775 positive rows and market TEP found 757.</desc>
-<style>
-text { font-family: Arial, Helvetica, sans-serif; fill: #fff1e8 }
-.label { fill: #ddb8ae }
-.number { font-family: Georgia, 'Times New Roman', serif }
-.red { fill: #ff695d }
-.trace { stroke: #ff695d; stroke-width: 2; animation: draw 1.6s ease-out 1 }
-@keyframes draw { from { stroke-dasharray: 0 200 } to { stroke-dasharray: 200 0 } }
-@media (prefers-reduced-motion: reduce) { .trace { animation: none } }
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="526" viewBox="0 0 1120 526" role="img" aria-labelledby="title desc">
+  <title id="title">Corporate default prediction · Full TEP</title>
+  <desc id="desc">Three Transformer encoders process 12 quarters of fundamentals, 12 quarters of market data and 504 trading days of prices. Their outputs are concatenated and max-pooled. Six sigmoid scores estimate default risk within 3, 6, 9, 12, 24 and 36 months.</desc>
+  <style>
+text { font-family:Arial,Helvetica,sans-serif; fill:var(--ink) }
+.title, .horizon { font-family:Georgia,"Times New Roman",serif; letter-spacing:-.045em }
+.accent, .tag { fill:var(--red) }
+.tag { font-size:16px; font-weight:bold; letter-spacing:1.4px }
+.sub { font-size:18px; fill:var(--muted) }
+.name { font-size:21px; font-weight:bold; letter-spacing:-.6px }
+.wire, .fibre, .signal { stroke:var(--red); stroke-linecap:round; fill:none }
+.wire { stroke-width:1.7; opacity:.82 }
+.fibre { opacity:.46; stroke-width:1.1 }
+.signal { opacity:0; stroke:var(--spark); stroke-width:3; stroke-dasharray:12 110 }
+.light { --ink:#260505; --muted:#785451; --red:#ad0c1d; --spark:#ff3a25; --paper:#fffbf7; --glow:#ef231c }
+.dark { --ink:#fff4e9; --muted:#f3bfb4; --red:#ff9281; --spark:#fff6d7; --paper:#64040a; --glow:#ff7359 }
+@keyframes flow {
+  0% { stroke-dashoffset:13; opacity:0 }
+  3%, 22% { opacity:1 }
+  25%, 100% { stroke-dashoffset:-100; opacity:0 }
+}
+@keyframes pulse {
+  0%, 18%, 100% { opacity:0 }
+  6% { opacity:1 }
+}
+@keyframes scan {
+  0% { transform:translateX(0); opacity:0 }
+  5%, 18% { opacity:1 }
+  23%, 100% { transform:translateX(117px); opacity:0 }
+}
+@keyframes tide {
+  0%, 22%, 100% { transform:translateY(691px) }
+  51%, 76% { transform:translateY(-115px) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tide { animation:tide 16s cubic-bezier(.48,.08,.41,.94) infinite }
+  .signal { animation:flow 4s linear infinite }
+  .pulse { animation:pulse 4s ease-in-out infinite }
+  .scan { animation:scan 4s ease-in-out infinite }
+}
 </style>
-<rect width="100%" height="100%" fill="#200000" rx="10"/>
-<text x="44" y="73" font-size="40" font-weight="700">Corporate default prediction</text>
-<text class="label" x="46" y="123" font-size="21">US temporal test   /   12 months   /   2,473 observations reviewed</text>
-<text class="number red" x="42" y="247" font-size="92">+18</text>
-<text x="47" y="297" font-size="22">positive rows in the top 5%</text>
-<g transform="translate(389 169) scale(1)" text-anchor="middle">
-<text class="label" font-size="19" x="85" y="20">Market TEP</text>
-<text class="label" font-size="19" x="345" y="20">Full TEP</text>
-<text class="number" font-size="48" x="85" y="98">757</text>
-<text class="number red" font-size="48" x="345" y="98">775</text>
-<path d="M162 94 L266 55" stroke="#74312b" stroke-width="2"/>
-<path class="trace" d="M162 94 L266 55"/>
-<circle class="red" cx="162" cy="94" r="5"/>
-<circle class="red" cx="266" cy="55" r="5"/>
-</g>
+  <defs>
+    <radialGradient id="paper" cx="62%" cy="64%" r="75%">
+      <stop stop-color="#fff1e9"/>
+      <stop offset=".58" stop-color="#fffaf6"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </radialGradient>
+    <radialGradient id="wine" cx="76%" cy="64%" r="84%">
+      <stop stop-color="#a60a18"/>
+      <stop offset=".38" stop-color="#6f0310"/>
+      <stop offset=".75" stop-color="#3c0006"/>
+      <stop offset="1" stop-color="#200000"/>
+    </radialGradient>
+    <linearGradient id="glass" x2=".95" y2=".3">
+      <stop stop-color="#ffb1a2"/>
+      <stop offset=".44" stop-color="#ff493d"/>
+      <stop offset="1" stop-color="#9f000f"/>
+    </linearGradient>
+    <radialGradient id="flare">
+      <stop stop-color="#ff4131" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ff5143" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="13" height="13">
+      <circle cx="1" cy="1" r=".85" fill="#e26159" opacity=".36"/>
+    </pattern>
+    <clipPath id="edge">
+      <rect width="1120" height="526" rx="14"/>
+    </clipPath>
+    <clipPath id="flood">
+      <path class="tide" transform="translate(0 -115)" d="M-20 95 C170 12 234 110 431 45 S701 -97 865 -71 Q1025 -44 1140 -158 V826 H-20Z"/>
+    </clipPath>
+    <g id="chart0" fill="var(--red)">
+      <path d="M0 -25H117M0 0H117M0 26H117" fill="none" stroke="var(--muted)" opacity=".25" stroke-dasharray="2 3"/>
+      <rect x="0" y="-15" width="7" height="41" rx="1" opacity="0.47"/>
+      <rect x="10" y="-4" width="7" height="30" rx="1" opacity="0.51"/>
+      <rect x="20" y="-24" width="7" height="50" rx="1" opacity="0.55"/>
+      <rect x="30" y="-18" width="7" height="44" rx="1" opacity="0.59"/>
+      <rect x="40" y="-7" width="7" height="33" rx="1" opacity="0.63"/>
+      <rect x="50" y="-10" width="7" height="36" rx="1" opacity="0.67"/>
+      <rect x="60" y="4" width="7" height="22" rx="1" opacity="0.71"/>
+      <rect x="70" y="-5" width="7" height="31" rx="1" opacity="0.75"/>
+      <rect x="80" y="5" width="7" height="21" rx="1" opacity="0.79"/>
+      <rect x="90" y="11" width="7" height="15" rx="1" opacity="0.83"/>
+      <rect x="100" y="6" width="7" height="20" rx="1" opacity="0.87"/>
+      <rect x="110" y="17" width="7" height="9" rx="1" opacity="0.91"/>
+      <g class="scan" opacity="0" style="animation-delay:0.0s">
+        <path d="M0 -30V30" stroke="var(--spark)" stroke-width="2"/>
+      </g>
+    </g>
+    <g id="chart1" fill="var(--red)">
+      <path d="M0 -25H117M0 0H117M0 26H117" fill="none" stroke="var(--muted)" opacity=".25" stroke-dasharray="2 3"/>
+      <path d="M4 25v-6" fill="none" stroke="var(--red)" stroke-width="1.5"/>
+      <circle cx="4" cy="19" r="3.6"/>
+      <path d="M14 25v-11" fill="none" stroke="var(--red)" stroke-width="1.5"/>
+      <circle cx="14" cy="14" r="3.6"/>
+      <path d="M24 25v-3" fill="none" stroke="var(--red)" stroke-width="1.5"/>
+      <circle cx="24" cy="22" r="3.6"/>
+      <path d="M34 25v-13" fill="none" stroke="var(--red)" stroke-width="1.5"/>
+      <circle cx="34" cy="12" r="3.6"/>
+      <path d="M44 25v-16" fill="none" stroke="var(--red)" stroke-width="1.5"/>
+      <circle cx="44" cy="9" r="3.6"/>
+      <path d="M54 25v-7" fill="none" stroke="var(--red)" stroke-width="1.5"/>
+      <circle cx="54" cy="18" r="3.6"/>
+      <path d="M64 25v-21" fill="none" stroke="var(--red)" stroke-width="1.5"/>
+      <circle cx="64" cy="4" r="3.6"/>
+      <path d="M74 25v-5" fill="none" stroke="var(--red)" stroke-width="1.5"/>
+      <circle cx="74" cy="20" r="3.6"/>
+      <path d="M84 25v-9" fill="none" stroke="var(--red)" stroke-width="1.5"/>
+      <circle cx="84" cy="16" r="3.6"/>
+      <path d="M94 25v-26" fill="none" stroke="var(--red)" stroke-width="1.5"/>
+      <circle cx="94" cy="-1" r="3.6"/>
+      <path d="M104 25v-35" fill="none" stroke="var(--red)" stroke-width="1.5"/>
+      <circle cx="104" cy="-10" r="3.6"/>
+      <path d="M114 25v-47" fill="none" stroke="var(--red)" stroke-width="1.5"/>
+      <circle cx="114" cy="-22" r="3.6"/>
+      <path d="M4 19L14 14 24 22 34 12 44 9 54 18 64 4 74 20 84 16 94 -1 104 -10 114 -22" fill="none" stroke="var(--red)" stroke-width="1.7"/>
+      <g class="scan" opacity="0" style="animation-delay:0.13s">
+        <path d="M0 -30V30" stroke="var(--spark)" stroke-width="2"/>
+      </g>
+    </g>
+    <g id="chart2" fill="var(--red)">
+      <path d="M0 -25H117M0 0H117M0 26H117" fill="none" stroke="var(--muted)" opacity=".25" stroke-dasharray="2 3"/>
+      <path d="M0 -19L1.3 -16.9L2.6 -14.6L3.9 -14.9L5.2 -13.5L6.5 -13.4L7.8 -11.3L9.1 -18.5L10.4 -22.1L11.7 -23.7L13.0 -22.5L14.3 -19.4L15.6 -21.9L16.9 -25.9L18.2 -23.6L19.5 -24.5L20.8 -19.0L22.1 -15.3L23.4 -6.6L24.7 -6.7L26.0 -0.2L27.3 -1.9L28.6 -9.5L29.9 -11.0L31.2 -5.5L32.5 -15.4L33.8 -12.5L35.1 -10.4L36.4 -16.3L37.7 -12.7L39.0 -12.6L40.3 -11.4L41.6 -14.6L42.9 -13.2L44.2 -10.9L45.5 -12.1L46.8 -12.8L48.1 -11.5L49.4 -12.6L50.7 -8.3L52.0 -12.5L53.3 -13.7L54.6 -10.3L55.9 -10.7L57.2 -10.4L58.5 -4.1L59.8 -8.1L61.1 -8.6L62.4 -10.1L63.7 -7.3L65.0 -6.4L66.3 -1.9L67.6 1.1L68.9 -1.7L70.2 4.9L71.5 5.1L72.8 1.5L74.1 2.5L75.4 4.2L76.7 -3.2L78.0 -3.9L79.3 2.2L80.6 -0.1L81.9 3.0L83.2 14.5L84.5 18.3L85.8 15.1L87.1 15.7L88.4 15.4L89.7 12.9L91.0 14.1L92.3 14.9L93.6 18.3L94.9 18.9L96.2 13.9L97.5 19.7L98.8 14.1L100.1 17.6L101.4 9.4L102.7 13.3L104.0 11.4L105.3 7.4L106.6 10.0L107.9 16.4L109.2 22.7L110.5 25.2L111.8 24.0L113.1 24.9L114.4 21.2L115.7 25.9L117.0 24.6" fill="none" stroke="var(--red)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M0 -19L1.3 -16.9L2.6 -14.6L3.9 -14.9L5.2 -13.5L6.5 -13.4L7.8 -11.3L9.1 -18.5L10.4 -22.1L11.7 -23.7L13.0 -22.5L14.3 -19.4L15.6 -21.9L16.9 -25.9L18.2 -23.6L19.5 -24.5L20.8 -19.0L22.1 -15.3L23.4 -6.6L24.7 -6.7L26.0 -0.2L27.3 -1.9L28.6 -9.5L29.9 -11.0L31.2 -5.5L32.5 -15.4L33.8 -12.5L35.1 -10.4L36.4 -16.3L37.7 -12.7L39.0 -12.6L40.3 -11.4L41.6 -14.6L42.9 -13.2L44.2 -10.9L45.5 -12.1L46.8 -12.8L48.1 -11.5L49.4 -12.6L50.7 -8.3L52.0 -12.5L53.3 -13.7L54.6 -10.3L55.9 -10.7L57.2 -10.4L58.5 -4.1L59.8 -8.1L61.1 -8.6L62.4 -10.1L63.7 -7.3L65.0 -6.4L66.3 -1.9L67.6 1.1L68.9 -1.7L70.2 4.9L71.5 5.1L72.8 1.5L74.1 2.5L75.4 4.2L76.7 -3.2L78.0 -3.9L79.3 2.2L80.6 -0.1L81.9 3.0L83.2 14.5L84.5 18.3L85.8 15.1L87.1 15.7L88.4 15.4L89.7 12.9L91.0 14.1L92.3 14.9L93.6 18.3L94.9 18.9L96.2 13.9L97.5 19.7L98.8 14.1L100.1 17.6L101.4 9.4L102.7 13.3L104.0 11.4L105.3 7.4L106.6 10.0L107.9 16.4L109.2 22.7L110.5 25.2L111.8 24.0L113.1 24.9L114.4 21.2L115.7 25.9L117.0 24.6V27H0Z" opacity=".11"/>
+      <g class="scan" opacity="0" style="animation-delay:0.26s">
+        <path d="M0 -30V30" stroke="var(--spark)" stroke-width="2"/>
+      </g>
+    </g>
+    <g id="encoder">
+      <g transform="translate(-29 0) skewY(-24)" opacity="0.32">
+        <rect x="-20" y="-38" width="40" height="76" fill="var(--paper)" rx="3"/>
+        <rect x="-20" y="-38" width="40" height="76" fill="url(#glass)" rx="3" stroke="var(--red)" stroke-width="1.3"/>
+        <path d="M-15 -29V29 M-10 -29V29" fill="none" stroke="#fff2da" stroke-width="1.3" opacity=".76"/>
+      </g>
+      <g transform="translate(-10 0) skewY(-24)" opacity="0.52">
+        <rect x="-20" y="-38" width="40" height="76" fill="var(--paper)" rx="3"/>
+        <rect x="-20" y="-38" width="40" height="76" fill="url(#glass)" rx="3" stroke="var(--red)" stroke-width="1.3"/>
+        <path d="M-15 -29V29 M-10 -29V29" fill="none" stroke="#fff2da" stroke-width="1.3" opacity=".76"/>
+      </g>
+      <g transform="translate(9 0) skewY(-24)" opacity="0.7">
+        <rect x="-20" y="-38" width="40" height="76" fill="var(--paper)" rx="3"/>
+        <rect x="-20" y="-38" width="40" height="76" fill="url(#glass)" rx="3" stroke="var(--red)" stroke-width="1.3"/>
+        <path d="M-15 -29V29 M-10 -29V29" fill="none" stroke="#fff2da" stroke-width="1.3" opacity=".76"/>
+      </g>
+      <g transform="translate(28 0) skewY(-24)" opacity="1">
+        <rect x="-20" y="-38" width="40" height="76" fill="var(--paper)" rx="3"/>
+        <rect x="-20" y="-38" width="40" height="76" fill="url(#glass)" rx="3" stroke="var(--red)" stroke-width="1.3"/>
+        <rect x="-17" y="-34.0" width="5.5" height="7" fill="#fff6de" opacity="0.79"/>
+        <rect x="-10" y="-34.0" width="5.5" height="7" fill="#fff6de" opacity="0.19"/>
+        <rect x="-3" y="-34.0" width="5.5" height="7" fill="#fff6de" opacity="0.19"/>
+        <rect x="4" y="-34.0" width="5.5" height="7" fill="#fff6de" opacity="0.19"/>
+        <rect x="11" y="-34.0" width="5.5" height="7" fill="#fff6de" opacity="0.19"/>
+        <rect x="-17" y="-25.2" width="5.5" height="7" fill="#fff6de" opacity="0.25"/>
+        <rect x="-10" y="-25.2" width="5.5" height="7" fill="#fff6de" opacity="0.79"/>
+        <rect x="-3" y="-25.2" width="5.5" height="7" fill="#fff6de" opacity="0.25"/>
+        <rect x="4" y="-25.2" width="5.5" height="7" fill="#fff6de" opacity="0.45"/>
+        <rect x="11" y="-25.2" width="5.5" height="7" fill="#fff6de" opacity="0.25"/>
+        <rect x="-17" y="-16.4" width="5.5" height="7" fill="#fff6de" opacity="0.32"/>
+        <rect x="-10" y="-16.4" width="5.5" height="7" fill="#fff6de" opacity="0.32"/>
+        <rect x="-3" y="-16.4" width="5.5" height="7" fill="#fff6de" opacity="0.79"/>
+        <rect x="4" y="-16.4" width="5.5" height="7" fill="#fff6de" opacity="0.32"/>
+        <rect x="11" y="-16.4" width="5.5" height="7" fill="#fff6de" opacity="0.32"/>
+        <rect x="-17" y="-7.599999999999998" width="5.5" height="7" fill="#fff6de" opacity="0.39"/>
+        <rect x="-10" y="-7.599999999999998" width="5.5" height="7" fill="#fff6de" opacity="0.19"/>
+        <rect x="-3" y="-7.599999999999998" width="5.5" height="7" fill="#fff6de" opacity="0.39"/>
+        <rect x="4" y="-7.599999999999998" width="5.5" height="7" fill="#fff6de" opacity="0.79"/>
+        <rect x="11" y="-7.599999999999998" width="5.5" height="7" fill="#fff6de" opacity="0.39"/>
+        <rect x="-17" y="1.2000000000000028" width="5.5" height="7" fill="#fff6de" opacity="0.45"/>
+        <rect x="-10" y="1.2000000000000028" width="5.5" height="7" fill="#fff6de" opacity="0.45"/>
+        <rect x="-3" y="1.2000000000000028" width="5.5" height="7" fill="#fff6de" opacity="0.45"/>
+        <rect x="4" y="1.2000000000000028" width="5.5" height="7" fill="#fff6de" opacity="0.45"/>
+        <rect x="11" y="1.2000000000000028" width="5.5" height="7" fill="#fff6de" opacity="0.79"/>
+        <rect x="-17" y="10.0" width="5.5" height="7" fill="#fff6de" opacity="0.79"/>
+        <rect x="-10" y="10.0" width="5.5" height="7" fill="#fff6de" opacity="0.32"/>
+        <rect x="-3" y="10.0" width="5.5" height="7" fill="#fff6de" opacity="0.12"/>
+        <rect x="4" y="10.0" width="5.5" height="7" fill="#fff6de" opacity="0.32"/>
+        <rect x="11" y="10.0" width="5.5" height="7" fill="#fff6de" opacity="0.12"/>
+        <rect x="-17" y="18.800000000000004" width="5.5" height="7" fill="#fff6de" opacity="0.19"/>
+        <rect x="-10" y="18.800000000000004" width="5.5" height="7" fill="#fff6de" opacity="0.79"/>
+        <rect x="-3" y="18.800000000000004" width="5.5" height="7" fill="#fff6de" opacity="0.19"/>
+        <rect x="4" y="18.800000000000004" width="5.5" height="7" fill="#fff6de" opacity="0.19"/>
+        <rect x="11" y="18.800000000000004" width="5.5" height="7" fill="#fff6de" opacity="0.19"/>
+        <rect x="-17" y="27.60000000000001" width="5.5" height="7" fill="#fff6de" opacity="0.25"/>
+        <rect x="-10" y="27.60000000000001" width="5.5" height="7" fill="#fff6de" opacity="0.45"/>
+        <rect x="-3" y="27.60000000000001" width="5.5" height="7" fill="#fff6de" opacity="0.79"/>
+        <rect x="4" y="27.60000000000001" width="5.5" height="7" fill="#fff6de" opacity="0.45"/>
+        <rect x="11" y="27.60000000000001" width="5.5" height="7" fill="#fff6de" opacity="0.25"/>
+      </g>
+    </g>
+    <g id="logo">
+      <path d="M0 -15C22 -15 19 0 34 0S53 -19.0 69 -19.0" fill="none" stroke="var(--red)" stroke-width="2.7"/>
+      <circle cx="69" cy="-19.0" r="2.5" fill="var(--red)"/>
+      <path d="M0 -15C22 -15 19 0 34 0S53 -11.4 69 -11.4" fill="none" stroke="var(--red)" stroke-width="2.7"/>
+      <circle cx="69" cy="-11.4" r="2.5" fill="var(--red)"/>
+      <path d="M0 0C22 0 19 0 34 0S53 -3.8 69 -3.8" fill="none" stroke="var(--red)" stroke-width="2.7"/>
+      <circle cx="69" cy="-3.8" r="2.5" fill="var(--red)"/>
+      <path d="M0 0C22 0 19 0 34 0S53 3.8 69 3.8" fill="none" stroke="var(--red)" stroke-width="2.7"/>
+      <circle cx="69" cy="3.8" r="2.5" fill="var(--red)"/>
+      <path d="M0 15C22 15 19 0 34 0S53 11.4 69 11.4" fill="none" stroke="var(--red)" stroke-width="2.7"/>
+      <circle cx="69" cy="11.4" r="2.5" fill="var(--red)"/>
+      <path d="M0 15C22 15 19 0 34 0S53 19.0 69 19.0" fill="none" stroke="var(--red)" stroke-width="2.7"/>
+      <circle cx="69" cy="19.0" r="2.5" fill="var(--red)"/>
+    </g>
+    <g id="diagram">
+      <text x="39" y="72" text-anchor="start" font-size="61" class="title">Corporate <tspan font-style="italic" class="accent">default</tspan><tspan dx="5"> prediction</tspan></text>
+      <use xlink:href="#logo" x="890" y="54"/>
+      <text x="1080" y="71" text-anchor="end" font-size="47" letter-spacing="-2" font-weight="700">TEP</text>
+      <path d="M42 104H1078" fill="none" stroke="var(--muted)" stroke-opacity=".45"/>
+      <text x="42" y="142" text-anchor="start" class="tag"><tspan fill="var(--muted)">01</tspan>  DATA CHANNELS</text>
+      <text x="444" y="142" text-anchor="middle" class="tag"><tspan fill="var(--muted)">02</tspan>  TEP ENCODERS</text>
+      <text x="669" y="142" text-anchor="middle" class="tag"><tspan fill="var(--muted)">03</tspan>  MAX POOLING</text>
+      <text x="894" y="142" text-anchor="start" class="tag"><tspan fill="var(--muted)">04</tspan>  DEFAULT RISK</text>
+      <rect x="344" y="162" width="559" height="341" fill="url(#grid)"/>
+      <circle cx="696" cy="332" r="169" fill="url(#flare)" opacity=".47"/>
+      <text x="42" y="208" text-anchor="start" class="name">Fundamentals</text>
+      <text x="42" y="235" text-anchor="start" class="sub">12 quarters</text>
+      <use xlink:href="#chart0" x="218" y="212"/>
+      <path d="M345 212H400" fill="none" class="wire"/>
+      <path d="M345 212H400" fill="none" class="signal" pathLength="100" style="animation-delay:0.60s"/>
+      <path d="M390 207l9 5-9 5Z" fill="var(--red)"/>
+      <use xlink:href="#encoder" x="445" y="212"/>
+      <g transform="translate(465 212)" class="pulse" opacity="0" style="animation-delay:1.33s">
+        <circle cx="0" cy="0" r="44" fill="var(--glow)" opacity=".38"/>
+        <circle cx="0" cy="0" r="16.72" fill="var(--spark)"/>
+      </g>
+      <path d="M495 188 C551 188 549 250 610 250" fill="none" class="fibre"/>
+      <path d="M495 196 C551 196 549 257 610 257" fill="none" class="fibre"/>
+      <path d="M495 204 C551 204 549 264 610 264" fill="none" class="fibre"/>
+      <path d="M495 212 C551 212 549 271 610 271" fill="none" class="wire"/>
+      <path d="M495 212 C551 212 549 271 610 271" fill="none" class="signal" pathLength="100" style="animation-delay:1.48s"/>
+      <path d="M495 220 C551 220 549 278 610 278" fill="none" class="fibre"/>
+      <path d="M495 228 C551 228 549 285 610 285" fill="none" class="fibre"/>
+      <path d="M495 236 C551 236 549 292 610 292" fill="none" class="fibre"/>
+      <rect x="611" y="247.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.26"/>
+      <rect x="611" y="253.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.76"/>
+      <rect x="611" y="259.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.46"/>
+      <rect x="611" y="265.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.96"/>
+      <rect x="611" y="271.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.66"/>
+      <rect x="611" y="277.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.36"/>
+      <rect x="611" y="283.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.86"/>
+      <rect x="611" y="289.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.56"/>
+      <path d="M643 255 C683 255 673 290 710 290" fill="none" class="fibre"/>
+      <path d="M643 263 C683 263 673 295 710 295" fill="none" class="fibre"/>
+      <path d="M643 271 C683 271 673 300 710 300" fill="none" class="wire"/>
+      <path d="M643 271 C683 271 673 300 710 300" fill="none" class="signal" pathLength="100" style="animation-delay:2.00s"/>
+      <path d="M643 279 C683 279 673 305 710 305" fill="none" class="fibre"/>
+      <path d="M643 287 C683 287 673 310 710 310" fill="none" class="fibre"/>
+      <text x="42" y="328" text-anchor="start" class="name">Market data</text>
+      <text x="42" y="355" text-anchor="start" class="sub">12 quarters</text>
+      <use xlink:href="#chart1" x="218" y="332"/>
+      <path d="M345 332H400" fill="none" class="wire"/>
+      <path d="M345 332H400" fill="none" class="signal" pathLength="100" style="animation-delay:0.70s"/>
+      <path d="M390 327l9 5-9 5Z" fill="var(--red)"/>
+      <use xlink:href="#encoder" x="445" y="332"/>
+      <g transform="translate(465 332)" class="pulse" opacity="0" style="animation-delay:1.43s">
+        <circle cx="0" cy="0" r="44" fill="var(--glow)" opacity=".38"/>
+        <circle cx="0" cy="0" r="16.72" fill="var(--spark)"/>
+      </g>
+      <path d="M495 308 C551 308 549 311 610 311" fill="none" class="fibre"/>
+      <path d="M495 316 C551 316 549 318 610 318" fill="none" class="fibre"/>
+      <path d="M495 324 C551 324 549 325 610 325" fill="none" class="fibre"/>
+      <path d="M495 332 C551 332 549 332 610 332" fill="none" class="wire"/>
+      <path d="M495 332 C551 332 549 332 610 332" fill="none" class="signal" pathLength="100" style="animation-delay:1.57s"/>
+      <path d="M495 340 C551 340 549 339 610 339" fill="none" class="fibre"/>
+      <path d="M495 348 C551 348 549 346 610 346" fill="none" class="fibre"/>
+      <path d="M495 356 C551 356 549 353 610 353" fill="none" class="fibre"/>
+      <rect x="611" y="308.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.56"/>
+      <rect x="611" y="314.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.26"/>
+      <rect x="611" y="320.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.76"/>
+      <rect x="611" y="326.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.46"/>
+      <rect x="611" y="332.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.96"/>
+      <rect x="611" y="338.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.66"/>
+      <rect x="611" y="344.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.36"/>
+      <rect x="611" y="350.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.86"/>
+      <path d="M643 316 C683 316 673 322 710 322" fill="none" class="fibre"/>
+      <path d="M643 324 C683 324 673 327 710 327" fill="none" class="fibre"/>
+      <path d="M643 332 C683 332 673 332 710 332" fill="none" class="wire"/>
+      <path d="M643 332 C683 332 673 332 710 332" fill="none" class="signal" pathLength="100" style="animation-delay:2.05s"/>
+      <path d="M643 340 C683 340 673 337 710 337" fill="none" class="fibre"/>
+      <path d="M643 348 C683 348 673 342 710 342" fill="none" class="fibre"/>
+      <text x="42" y="448" text-anchor="start" class="name">Prices</text>
+      <text x="42" y="475" text-anchor="start" class="sub">504 trading days</text>
+      <use xlink:href="#chart2" x="218" y="452"/>
+      <path d="M345 452H400" fill="none" class="wire"/>
+      <path d="M345 452H400" fill="none" class="signal" pathLength="100" style="animation-delay:0.80s"/>
+      <path d="M390 447l9 5-9 5Z" fill="var(--red)"/>
+      <use xlink:href="#encoder" x="445" y="452"/>
+      <g transform="translate(465 452)" class="pulse" opacity="0" style="animation-delay:1.53s">
+        <circle cx="0" cy="0" r="44" fill="var(--glow)" opacity=".38"/>
+        <circle cx="0" cy="0" r="16.72" fill="var(--spark)"/>
+      </g>
+      <path d="M495 428 C551 428 549 372 610 372" fill="none" class="fibre"/>
+      <path d="M495 436 C551 436 549 379 610 379" fill="none" class="fibre"/>
+      <path d="M495 444 C551 444 549 386 610 386" fill="none" class="fibre"/>
+      <path d="M495 452 C551 452 549 393 610 393" fill="none" class="wire"/>
+      <path d="M495 452 C551 452 549 393 610 393" fill="none" class="signal" pathLength="100" style="animation-delay:1.66s"/>
+      <path d="M495 460 C551 460 549 400 610 400" fill="none" class="fibre"/>
+      <path d="M495 468 C551 468 549 407 610 407" fill="none" class="fibre"/>
+      <path d="M495 476 C551 476 549 414 610 414" fill="none" class="fibre"/>
+      <rect x="611" y="369.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.86"/>
+      <rect x="611" y="375.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.56"/>
+      <rect x="611" y="381.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.26"/>
+      <rect x="611" y="387.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.76"/>
+      <rect x="611" y="393.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.46"/>
+      <rect x="611" y="399.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.96"/>
+      <rect x="611" y="405.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.66"/>
+      <rect x="611" y="411.5" width="30" height="5" rx="1.5" fill="var(--red)" opacity="0.36"/>
+      <path d="M643 377 C683 377 673 354 710 354" fill="none" class="fibre"/>
+      <path d="M643 385 C683 385 673 359 710 359" fill="none" class="fibre"/>
+      <path d="M643 393 C683 393 673 364 710 364" fill="none" class="wire"/>
+      <path d="M643 393 C683 393 673 364 710 364" fill="none" class="signal" pathLength="100" style="animation-delay:2.10s"/>
+      <path d="M643 401 C683 401 673 369 710 369" fill="none" class="fibre"/>
+      <path d="M643 409 C683 409 673 374 710 374" fill="none" class="fibre"/>
+      <path d="M736 297 C818 297 817 187 915 187" fill="none" class="wire"/>
+      <path d="M736 297 C818 297 817 187 915 187" fill="none" class="signal" pathLength="100" style="animation-delay:2.55s"/>
+      <circle cx="915" cy="187" r="9" fill="var(--paper)" stroke="var(--red)" stroke-width="1.8"/>
+      <circle cx="915" cy="187" r="4.5" fill="var(--red)"/>
+      <g transform="translate(915 187)" class="pulse" opacity="0" style="animation-delay:3.40s">
+        <circle cx="0" cy="0" r="17" fill="var(--glow)" opacity=".38"/>
+        <circle cx="0" cy="0" r="6.46" fill="var(--spark)"/>
+      </g>
+      <text x="990" y="198" text-anchor="end" font-size="40" class="horizon">3</text>
+      <text x="1003" y="195" text-anchor="start" class="sub">months</text>
+      <path d="M736 311 C818 311 817 245 915 245" fill="none" class="wire"/>
+      <path d="M736 311 C818 311 817 245 915 245" fill="none" class="signal" pathLength="100" style="animation-delay:2.65s"/>
+      <circle cx="915" cy="245" r="9" fill="var(--paper)" stroke="var(--red)" stroke-width="1.8"/>
+      <circle cx="915" cy="245" r="4.5" fill="var(--red)"/>
+      <g transform="translate(915 245)" class="pulse" opacity="0" style="animation-delay:3.50s">
+        <circle cx="0" cy="0" r="17" fill="var(--glow)" opacity=".38"/>
+        <circle cx="0" cy="0" r="6.46" fill="var(--spark)"/>
+      </g>
+      <text x="990" y="256" text-anchor="end" font-size="40" class="horizon">6</text>
+      <text x="1003" y="253" text-anchor="start" class="sub">months</text>
+      <path d="M736 325 C818 325 817 303 915 303" fill="none" class="wire"/>
+      <path d="M736 325 C818 325 817 303 915 303" fill="none" class="signal" pathLength="100" style="animation-delay:2.74s"/>
+      <circle cx="915" cy="303" r="9" fill="var(--paper)" stroke="var(--red)" stroke-width="1.8"/>
+      <circle cx="915" cy="303" r="4.5" fill="var(--red)"/>
+      <g transform="translate(915 303)" class="pulse" opacity="0" style="animation-delay:3.59s">
+        <circle cx="0" cy="0" r="17" fill="var(--glow)" opacity=".38"/>
+        <circle cx="0" cy="0" r="6.46" fill="var(--spark)"/>
+      </g>
+      <text x="990" y="314" text-anchor="end" font-size="40" class="horizon">9</text>
+      <text x="1003" y="311" text-anchor="start" class="sub">months</text>
+      <path d="M736 339 C818 339 817 361 915 361" fill="none" class="wire"/>
+      <path d="M736 339 C818 339 817 361 915 361" fill="none" class="signal" pathLength="100" style="animation-delay:2.83s"/>
+      <circle cx="915" cy="361" r="9" fill="var(--paper)" stroke="var(--red)" stroke-width="1.8"/>
+      <circle cx="915" cy="361" r="4.5" fill="var(--red)"/>
+      <g transform="translate(915 361)" class="pulse" opacity="0" style="animation-delay:3.69s">
+        <circle cx="0" cy="0" r="17" fill="var(--glow)" opacity=".38"/>
+        <circle cx="0" cy="0" r="6.46" fill="var(--spark)"/>
+      </g>
+      <text x="990" y="372" text-anchor="end" font-size="40" class="horizon">12</text>
+      <text x="1003" y="369" text-anchor="start" class="sub">months</text>
+      <path d="M736 353 C818 353 817 419 915 419" fill="none" class="wire"/>
+      <path d="M736 353 C818 353 817 419 915 419" fill="none" class="signal" pathLength="100" style="animation-delay:2.93s"/>
+      <circle cx="915" cy="419" r="9" fill="var(--paper)" stroke="var(--red)" stroke-width="1.8"/>
+      <circle cx="915" cy="419" r="4.5" fill="var(--red)"/>
+      <g transform="translate(915 419)" class="pulse" opacity="0" style="animation-delay:3.78s">
+        <circle cx="0" cy="0" r="17" fill="var(--glow)" opacity=".38"/>
+        <circle cx="0" cy="0" r="6.46" fill="var(--spark)"/>
+      </g>
+      <text x="990" y="430" text-anchor="end" font-size="40" class="horizon">24</text>
+      <text x="1003" y="427" text-anchor="start" class="sub">months</text>
+      <path d="M736 367 C818 367 817 477 915 477" fill="none" class="wire"/>
+      <path d="M736 367 C818 367 817 477 915 477" fill="none" class="signal" pathLength="100" style="animation-delay:3.02s"/>
+      <circle cx="915" cy="477" r="9" fill="var(--paper)" stroke="var(--red)" stroke-width="1.8"/>
+      <circle cx="915" cy="477" r="4.5" fill="var(--red)"/>
+      <g transform="translate(915 477)" class="pulse" opacity="0" style="animation-delay:3.88s">
+        <circle cx="0" cy="0" r="17" fill="var(--glow)" opacity=".38"/>
+        <circle cx="0" cy="0" r="6.46" fill="var(--spark)"/>
+      </g>
+      <text x="990" y="488" text-anchor="end" font-size="40" class="horizon">36</text>
+      <text x="1003" y="485" text-anchor="start" class="sub">months</text>
+      <rect x="709" y="272" width="30" height="120" fill="var(--paper)" stroke="var(--red)" rx="5" stroke-width="1.5"/>
+      <rect x="714" y="277" width="20" height="6" rx="1" fill="var(--red)" opacity="1.00"/>
+      <rect x="714" y="285" width="20" height="6" rx="1" fill="var(--red)" opacity="0.73"/>
+      <rect x="714" y="293" width="20" height="6" rx="1" fill="var(--red)" opacity="0.46"/>
+      <rect x="714" y="301" width="20" height="6" rx="1" fill="var(--red)" opacity="0.82"/>
+      <rect x="714" y="309" width="20" height="6" rx="1" fill="var(--red)" opacity="0.55"/>
+      <rect x="714" y="317" width="20" height="6" rx="1" fill="var(--red)" opacity="0.91"/>
+      <rect x="714" y="325" width="20" height="6" rx="1" fill="var(--red)" opacity="0.64"/>
+      <rect x="714" y="333" width="20" height="6" rx="1" fill="var(--red)" opacity="1.00"/>
+      <rect x="714" y="341" width="20" height="6" rx="1" fill="var(--red)" opacity="0.73"/>
+      <rect x="714" y="349" width="20" height="6" rx="1" fill="var(--red)" opacity="0.46"/>
+      <rect x="714" y="357" width="20" height="6" rx="1" fill="var(--red)" opacity="0.82"/>
+      <rect x="714" y="365" width="20" height="6" rx="1" fill="var(--red)" opacity="0.55"/>
+      <rect x="714" y="373" width="20" height="6" rx="1" fill="var(--red)" opacity="0.91"/>
+      <rect x="714" y="381" width="20" height="6" rx="1" fill="var(--red)" opacity="0.64"/>
+      <g transform="translate(724 332)" class="pulse" opacity="0" style="animation-delay:2.56s">
+        <circle cx="0" cy="0" r="27" fill="var(--glow)" opacity=".38"/>
+        <circle cx="0" cy="0" r="10.26" fill="var(--spark)"/>
+      </g>
+    </g>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="100%" height="100%" fill="url(#paper)"/>
+    <use xlink:href="#diagram" class="light"/>
+    <g clip-path="url(#flood)">
+      <rect width="100%" height="100%" fill="url(#wine)"/>
+      <use xlink:href="#diagram" class="dark"/>
+    </g>
+    <path class="tide" transform="translate(0 -115)" d="M-20 95 C170 12 234 110 431 45 S701 -97 865 -71 Q1025 -44 1140 -158" fill="none" stroke="#ff5344" stroke-width="2.5"/>
+  </g>
+  <rect x=".5" y=".5" width="1119" height="525" rx="14" fill="none" stroke="#ad1414" stroke-opacity=".14"/>
 </svg>

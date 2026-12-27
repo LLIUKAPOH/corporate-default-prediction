@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="372" viewBox="0 0 480 372" role="img" aria-labelledby="title desc">
+  <title id="title">US test · Full TEP ROC-AUC by forecast horizon</title>
+  <desc id="desc">The highest ROC-AUC was 0.9144 at six months. It fell to 0.8182 at three years.</desc>
+  <style>
+text { font-family:Arial,Helvetica,sans-serif; font-size:20px; fill:#ffdbce }
+.key { font-size:17px; letter-spacing:1.5px; font-weight:bold }
+.point { fill:#fff7f2; font-size:22px; font-weight:bold }
+.best { fill:#ff9182 }
+.grid { stroke:#f9c2b7; stroke-opacity:.28; stroke-dasharray:3 5 }
+@keyframes draw { from { stroke-dashoffset:100 } to { stroke-dashoffset:0 } }
+@media (prefers-reduced-motion:no-preference) {
+  .line { animation:draw 1.7s ease-out both; stroke-dasharray:100 100 }
+}
+</style>
+  <defs>
+    <radialGradient id="wine" cx="76%" cy="64%" r="84%">
+      <stop stop-color="#a60a18"/>
+      <stop offset=".38" stop-color="#6f0310"/>
+      <stop offset=".75" stop-color="#3c0006"/>
+      <stop offset="1" stop-color="#200000"/>
+    </radialGradient>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#ff5037" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#ff7354" stop-opacity=".02"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" rx="14" fill="url(#wine)"/>
+  <text x="24" y="38" text-anchor="start" class="key">HORIZON</text>
+  <text x="454" y="38" text-anchor="end" class="key">ROC-AUC</text>
+  <path d="M96 60V314" fill="none" class="grid"/>
+  <text x="96" y="348" text-anchor="middle">0.80</text>
+  <path d="M179 60V314" fill="none" class="grid"/>
+  <text x="179" y="348" text-anchor="middle">0.84</text>
+  <path d="M262 60V314" fill="none" class="grid"/>
+  <text x="262" y="348" text-anchor="middle">0.88</text>
+  <path d="M346 60V314" fill="none" class="grid"/>
+  <text x="346" y="348" text-anchor="middle">0.92</text>
+  <text x="28" y="85" text-anchor="start">3m</text>
+  <path d="M96 78H301" fill="none" class="line" pathLength="100" stroke="#ff9683" stroke-width="3"/>
+  <circle cx="301" cy="78" r="6" fill="#fff4e7"/>
+  <text x="454" y="85" text-anchor="end" class="point">0.8985</text>
+  <text x="28" y="129" text-anchor="start">6m</text>
+  <path d="M96 122H334" fill="none" class="line" pathLength="100" stroke="#ff9683" stroke-width="3"/>
+  <circle cx="334" cy="122" r="14" fill="#ff917b" opacity=".35"/>
+  <circle cx="334" cy="122" r="6" fill="#fff4e7"/>
+  <text x="454" y="129" text-anchor="end" class="point best">0.9144</text>
+  <text x="28" y="173" text-anchor="start">9m</text>
+  <path d="M96 166H270" fill="none" class="line" pathLength="100" stroke="#ff9683" stroke-width="3"/>
+  <circle cx="270" cy="166" r="6" fill="#fff4e7"/>
+  <text x="454" y="173" text-anchor="end" class="point">0.8835</text>
+  <text x="28" y="217" text-anchor="start">12m</text>
+  <path d="M96 210H285" fill="none" class="line" pathLength="100" stroke="#ff9683" stroke-width="3"/>
+  <circle cx="285" cy="210" r="6" fill="#fff4e7"/>
+  <text x="454" y="217" text-anchor="end" class="point">0.8909</text>
+  <text x="28" y="261" text-anchor="start">24m</text>
+  <path d="M96 254H203" fill="none" class="line" pathLength="100" stroke="#ff9683" stroke-width="3"/>
+  <circle cx="203" cy="254" r="6" fill="#fff4e7"/>
+  <text x="454" y="261" text-anchor="end" class="point">0.8513</text>
+  <text x="28" y="305" text-anchor="start">36m</text>
+  <path d="M96 298H134" fill="none" class="line" pathLength="100" stroke="#ff9683" stroke-width="3"/>
+  <circle cx="134" cy="298" r="6" fill="#fff4e7"/>
+  <text x="454" y="305" text-anchor="end" class="point">0.8182</text>
+</svg>

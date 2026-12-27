@@ -1,6 +1,6 @@
 # Data access and contracts
 
-The code and synthetic tests work without project data. Reconstructing the research cohorts requires institutional access, historical extracts, entity crosswalks and human review. The repository contains no entitlement or redistribution grant. Run commands from the project root without disabling Python assertions. Store all restricted inputs in ignored `data/` and derived outputs in `outputs/` or the indicated private staging directories. Use only trusted artifacts. The original workflows load model files, pickle objects and a local Python model definition.
+The code and synthetic tests work without project data. Reconstructing the research cohorts requires institutional access, historical extracts, entity crosswalks and human review. The [MIT license](../LICENSE) covers the project code and documentation. Access to the underlying datasets is separate. Run commands from the project root without disabling Python assertions. Store all restricted inputs in ignored `data/` and derived outputs in `outputs/` or the indicated private staging directories. Use only trusted artifacts. The original workflows load model files, pickle objects and a local Python model definition.
 
 ## US inputs
 
@@ -69,4 +69,4 @@ See the [experiment map](experiments.md) for execution commands. Match outputs t
 
 ## Reuse
 
-This is independent research based on [Korangi, Mues and Bravo](https://doi.org/10.1016/j.ejor.2022.10.032), adapted from the project team's supplied scripts. The paper authors are credited for the method. No project-wide license has been assigned. Confirm authorship and redistribution rights before release. The article, source datasets, libraries and pretrained weights retain their respective terms. Review [TabICL](https://huggingface.co/jingang/TabICL) and [Kumo-Tabular](https://huggingface.co/nvidia/Kumo-Tabular) terms before obtaining weights. Keep model caches and restricted derivatives private.
+This is independent research based on [Korangi, Mues and Bravo](https://doi.org/10.1016/j.ejor.2022.10.032), adapted from the project team's supplied scripts. The paper authors are credited for the method. The project code and documentation are available under the [MIT license](../LICENSE). The article, source datasets, libraries and pretrained weights retain their respective terms. Review [TabICL](https://huggingface.co/jingang/TabICL) and [Kumo-Tabular](https://huggingface.co/nvidia/Kumo-Tabular) terms before obtaining weights. Keep model caches and restricted derivatives private.

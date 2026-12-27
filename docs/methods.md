@@ -4,7 +4,7 @@
 
 Korangi, Mues and Bravo study US-listed, non-financial firms below USD 10 billion in market value over 1990–2020. Their [paper](https://doi.org/10.1016/j.ejor.2022.10.032) compares algorithms, forecast horizons, price lookbacks and staged training. This independent reconstruction uses different source coverage. Its absolute scores cannot establish an improvement over the authors.
 
-A forecast row is a firm at a reporting date. The implementation uses publication time `ts` as the origin. A default ten months later gives cumulative targets **0, 0, 0, 1, 1, 1** at 3, 6, 9, 12, 24 and 36 months. Six sigmoid outputs share one encoder. Summing binary cross-entropies does not enforce monotone predicted probabilities.
+A forecast row is a firm at a reporting date. The implementation uses publication time `ts` as the origin. A default ten months later gives cumulative targets **0, 0, 0, 1, 1, 1** at 3, 6, 9, 12, 24 and 36 months. In the full model, three encoders feed a shared linear layer with six outputs. Each output has its own sigmoid. The summed binary cross-entropy loss allows the scores to decrease between horizons even though the targets are cumulative.
 
 ## US panel and events
 
