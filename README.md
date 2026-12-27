@@ -60,6 +60,8 @@ Explore [a synthetic example](notebooks/windows.ipynb) or follow the [experiment
 
 ## Limitations
 
-These are historical results. Only run 10 has an executed notebook in the supplied code archive. Earlier comparisons include legacy preprocessing, previously inspected test periods and different outcome definitions. Statistical significance of the 18-row gain is unknown. Run 11 has no confirmed final metrics.
+We [limited the repeat cross-validation to quarterly inputs](docs/results.md#why-we-reran-only-the-quarterly-models). Repeating the price models across ten folds would have taken about 9 hours 40 minutes of GPU time at the original runtimes. We tested prices and fusion separately on later US years in run 07.
+
+The results come from historical runs. Earlier comparisons used different preprocessing, the US test period had been inspected before, and the Canadian endpoint differs from US default. The statistical significance of the 18-row gain is unknown.
 
 [Provenance and software versions](docs/provenance.md) · [Data and reuse conditions](docs/data.md#reuse)

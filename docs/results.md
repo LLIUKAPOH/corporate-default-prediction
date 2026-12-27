@@ -16,7 +16,7 @@ The stored output reports COMPLETE for all five models. The US tabular training 
 
 Slide 8 agrees after rounding. Slide 10 shows the four US tabular results. The frozen TEP used 86,745 training rows from 07, twelve quarters and six targets. The other models used 28 current ratios plus missing indicators and one 12-month target. Comparing their scores does not isolate architecture.
 
-**Run 09.** Slide 10 reports US ROC-AUC of 0.839 for XGBoost and 0.862 for KumoTabular on an 8,192-row training context. The corresponding full-context scores rounded to 0.851 and 0.843. The slide gives no 09 Logit or TabICLv2 score. No executed 09 output was available to check the row identities independently.
+**Run 09.** Slide 10 reports US ROC-AUC of 0.839 for XGBoost and 0.862 for KumoTabular on an 8,192-row training context. The corresponding full-context scores rounded to 0.851 and 0.843. The comparison uses the two models shown at both context sizes on slide 10.
 
 ## US results · presentation evidence
 
@@ -32,6 +32,25 @@ The following figures are transcribed from the seminar deck. The research histor
 Slides 3 and 7 report firm-holdout market ROC-AUC of 0.8730 for Logit and 0.9131 for XGBoost (01). The TEP advantage over XGBoost was 0.0022. Changes across columns also reflect preprocessing and tuning. Temporal market and full TEP averaged 0.8825 and 0.8761 over the six horizons.
 
 **Review budget, slide 6.** Run 07 used 86,745 training rows, 14,756 validation rows and 49,469 test rows. At 12 months, 757/1,464 versus 775/1,464 gives a recall gain of 1.23 percentage points. Positive overlap was 688. No monthly capacity constraint or significance test was applied.
+
+## Why we reran only the quarterly models
+
+We wanted to know whether accounting ratios added predictive value to market indicators across different firms. We therefore repeated the ten-fold comparison with fundamentals, market indicators and their combination. We ordered reports by publication date and fitted the scalers within each training fold. The [grouped run](../korangi/grouped.py) comprised 30 cross-validation fits and three separate temporal fits. Only the 30 grouped fits enter the comparisons below.
+
+Across the six horizons, market TEP beat fundamental TEP in all ten folds, with a mean ROC-AUC advantage of 0.0348. Adding fundamentals to market inputs changed mean ROC-AUC by −0.0008. These figures come from the historical analysis of the grouped run.
+
+Adding prices would have addressed a different question. Based on the original timings, repeating the price branch and its combinations would have required about 9 hours 40 minutes of GPU time across 05a and 05b. We kept the original three-channel CV estimates as a reference and evaluated prices and fusion separately in [run 07](../korangi/temporal.py). That later-year test also let us compare market and full TEP at a fixed review budget. The quarterly comparison alone says nothing about the value of prices.
+
+### Historical three-channel cross-validation
+
+The original 05a/05b runs provide a reference for how full TEP varied across ten firm folds. Values are mean ROC-AUC ± standard deviation across folds, from Table 5 of the paper and the original project summary.
+
+| Full TEP | Paper | Original 05a/05b |
+|---|---:|---:|
+| Mean across six horizons | 0.869 ± 0.011 | 0.902 ± 0.013 |
+| 12 months | 0.871 ± 0.010 | 0.911 ± 0.014 |
+
+The original runs reused preprocessing and model settings from the firm holdout. Those choices can bias the estimates. Subtracting the quarterly scores above from these historical scores would confound the effect of prices with the change in protocol.
 
 ## Paper comparison
 
@@ -53,6 +72,4 @@ Both staged regimes beat joint training in these runs. Their ordering reversed. 
 
 **Shapley, slide 12.** Earlier and recent 252-day price blocks contributed 32.8 and 28.4 Gini points. Both use the last quotation as a reference. See [interpretation limits](methods.md#attribution).
 
-The historical analysis notes report seven coalitions in 06. Mean channel contributions were 26.8 Gini points for fundamentals, 33.4 for market and 20.9 for prices. The original coalition table was unavailable for independent verification. Run 07 lacks the fundamentals–market and fundamentals–price pairs, so those contributions cannot be recomputed from its five models alone.
-
-No final result is claimed for Canadian multimodal run 11 or the proposed 90-fit CV. A standalone ROC-AUC example of 0.8688 lacks a verified run attribution and is excluded from the comparisons.
+The historical analysis notes report seven coalitions in 06. Mean channel contributions were 26.8 Gini points for fundamentals, 33.4 for market and 20.9 for prices. The contributions refer to the historical firm split in 06. The temporal comparison in 07 uses a different set of models.

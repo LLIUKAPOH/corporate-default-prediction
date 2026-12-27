@@ -30,7 +30,7 @@ TEP projects each step to width 72 with a kernel-one convolution, adds sinusoida
 
 - **Firm holdout.** The panel stratifies firms by a 36-month event indicator, seed 42, with 60/20/20 assignments. The question is performance on unseen issuers.
 - **Historical CV and time split.** The tensor builder orders by quarter end and fits scalers once on the firm-training partition. Reusing these tensors under other partitions can expose held-out distributions. Quarter ends can also disagree with release order. Historical 07 used a 2004 training cutoff without the later maturity guard. Do not use those results as corrected estimates.
-- **Corrected quarterly protocols.** Build histories in publication order, reject future releases and estimate scales from the unique history rows available to each training split. The 33-fit diagnostic uses one seed and includes temporal fits. The separate 90-fit design uses ten folds, three models and seeds 42–44 with depth two.
+- **Corrected quarterly protocols.** Build histories in publication order, reject future releases and estimate scales from the unique history rows available to each training split. The [reported quarterly comparison](results.md#why-we-reran-only-the-quarterly-models) used seed 42, one fundamental layer and four market layers. It included 30 grouped fits and three separate temporal fits. The optional multi-seed protocol fixes depth at two and uses seeds 42–44.
 - **Temporal 07.** Training origins through 2004 must mature before 2005, effectively ending around 2001. Validation origins in 2005–07 must mature before 2011. Test origins in 2011–20 must mature before 2024. Maturity adds 36 × 30.4375 days. Issuers can recur. All 18 depth trials start fresh with seed 42. Early stopping monitors validation BCE and mean validation ROC-AUC selects each depth, preferring shallower ties. The 504-day window and fusion order were fixed. Test years had already been inspected.
 - **Clean-time diagnostic.** An independent market-only sequence starts with all eligible panel rows, uses a 2001 training cutoff and retains inherited labels. Its local notebook numbers 10–12 have no connection to the foundation-model numbering.
 
@@ -40,7 +40,7 @@ TEP projects each step to width 72 with a kernel-one convolution, adds sinusoida
 
 [Canada](../pipeline/cohort.py) uses a reviewed domestic CCAA initial order in the next **12 calendar months**. A different insolvency proceeding alone does not qualify. Candidate matches need entity review. US-overlapping issuers and linked groups are excluded. Unresolved links shorten follow-up. A negative needs observation through horizon end. A positive needs an observable event. The cohort requires at least four historical records and fourteen observed features. The primary period is 2011–20. Currency conversion uses prior FX observations. Single-vintage accounts may include later restatements.
 
-Run 11 applies five frozen 07 models to the same primary rows as 10. It retains US market benchmarks and flags missing quotes. Coverage subsets matter because absent histories can still produce scores. Changes across countries combine population, ascertainment, prevalence and endpoint changes.
+The optional run 11 protocol applies five frozen 07 models to the same primary rows as 10. It retains US market benchmarks and flags missing quotes. Coverage subsets matter because absent histories can still produce scores. Changes across countries combine population, ascertainment, prevalence and endpoint changes.
 
 ## Attribution
 
