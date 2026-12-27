@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="230" viewBox="0 0 768 230" role="img" aria-labelledby="title desc">
+<title id="title">Corporate default prediction</title>
+<desc id="desc">Full TEP temporal ROC-AUC by horizon. Peak at 6 months, lowest at 36 months.</desc>
+<style>
+text { font-family: Arial, Helvetica, sans-serif; fill: #fff1e8 }
+.label { fill: #ddb8ae }
+.number { font-family: Georgia, 'Times New Roman', serif }
+.red { fill: #ff695d }
+.trace { stroke: #ff695d; stroke-width: 2; animation: draw 1.6s ease-out 1 }
+@keyframes draw { from { stroke-dasharray: 0 200 } to { stroke-dasharray: 200 0 } }
+@media (prefers-reduced-motion: reduce) { .trace { animation: none } }
+</style>
+<rect width="100%" height="100%" fill="#200000" rx="10"/>
+<g font-size="20" text-anchor="middle"><circle class="red" cx="74" cy="86" r="5"/><text x="74" y="68">0.8985</text><text x="74" y="205" class="label">3m</text>
+<path stroke="#ff695d" stroke-width="2" d="M74 86 L198 71"/>
+<circle class="red" cx="198" cy="71" r="5"/><text x="198" y="53">0.9144</text><text x="198" y="205" class="label">6m</text>
+<path stroke="#ff695d" stroke-width="2" d="M198 71 L322 101"/>
+<circle class="red" cx="322" cy="101" r="5"/><text x="322" y="83">0.8835</text><text x="322" y="205" class="label">9m</text>
+<path stroke="#ff695d" stroke-width="2" d="M322 101 L446 94"/>
+<circle class="red" cx="446" cy="94" r="5"/><text x="446" y="76">0.8909</text><text x="446" y="205" class="label">12m</text>
+<path stroke="#ff695d" stroke-width="2" d="M446 94 L570 131"/>
+<circle class="red" cx="570" cy="131" r="5"/><text x="570" y="113">0.8513</text><text x="570" y="205" class="label">24m</text>
+<path stroke="#ff695d" stroke-width="2" d="M570 131 L694 163"/>
+<circle class="red" cx="694" cy="163" r="5"/><text x="694" y="145">0.8182</text><text x="694" y="205" class="label">36m</text>
+</g>
+</svg>

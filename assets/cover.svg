@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="352" viewBox="0 0 920 352" role="img" aria-labelledby="title desc">
+<title id="title">Corporate default prediction</title>
+<desc id="desc">US temporal test, 12 months. Among 2,473 reviews per model, full TEP found 775 positive rows and market TEP found 757.</desc>
+<style>
+text { font-family: Arial, Helvetica, sans-serif; fill: #fff1e8 }
+.label { fill: #ddb8ae }
+.number { font-family: Georgia, 'Times New Roman', serif }
+.red { fill: #ff695d }
+.trace { stroke: #ff695d; stroke-width: 2; animation: draw 1.6s ease-out 1 }
+@keyframes draw { from { stroke-dasharray: 0 200 } to { stroke-dasharray: 200 0 } }
+@media (prefers-reduced-motion: reduce) { .trace { animation: none } }
+</style>
+<rect width="100%" height="100%" fill="#200000" rx="10"/>
+<text x="44" y="73" font-size="40" font-weight="700">Corporate default prediction</text>
+<text class="label" x="46" y="123" font-size="21">US temporal test   /   12 months   /   2,473 observations reviewed</text>
+<text class="number red" x="42" y="247" font-size="92">+18</text>
+<text x="47" y="297" font-size="22">positive rows in the top 5%</text>
+<g transform="translate(389 169) scale(1)" text-anchor="middle">
+<text class="label" font-size="19" x="85" y="20">Market TEP</text>
+<text class="label" font-size="19" x="345" y="20">Full TEP</text>
+<text class="number" font-size="48" x="85" y="98">757</text>
+<text class="number red" font-size="48" x="345" y="98">775</text>
+<path d="M162 94 L266 55" stroke="#74312b" stroke-width="2"/>
+<path class="trace" d="M162 94 L266 55"/>
+<circle class="red" cx="162" cy="94" r="5"/>
+<circle class="red" cx="266" cy="55" r="5"/>
+</g>
+</svg>
